@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25572911"
 version: "1.0.0"
 date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000002"
-doi: "10.5281/zenodo.25572911"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000002"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "Fixed Walsh-Hadamard transforms with learnable diagonal scalings give dense-layer-like mixing with O(n) parameters and O(n log n) additions. We replace the two 256-wide hidden layers of a small CIFAR-10 CNN by such layers and compare them with the dense head and with a parameter-matched rank-2 head, under equal tuning budget (12 random-search trials per arm) and 10 seeds, with pre-registered Welch tests, Holm correction and TOST. WHT heads with 32-39× fewer head parameters lose 0.86-0.94 pp of test accuracy (89.65% → 88.71-88.79%) — statistically reliable but just inside the pre-registered 1 pp margin, and not shown to be equivalent. A parameter-matched rank-2 head loses 10.6 pp, so structure rather than parameter count explains the result."
 keywords:
   - "Walsh-Hadamard transform layer"

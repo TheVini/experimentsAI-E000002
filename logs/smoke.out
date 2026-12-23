@@ -1,0 +1,4 @@
+dense {'acc': 64.34, 'train_seconds': 9.250055035000003, 'diverged': False, 'final_loss': 1.0894463062286377}
+wht {'acc': 62.0, 'train_seconds': 2.0311765459999975, 'diverged': False, 'final_loss': 1.1956980228424072}
+wht2 {'acc': 61.16, 'train_seconds': 2.0232386469999994, 'diverged': False, 'final_loss': 1.1559405326843262}
+lowrank {'acc': 40.52, 'train_seconds': 1.9736029680000087, 'diverged': False, 'final_loss': 1.5312070846557617}

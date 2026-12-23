@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000002: Walsh-Hadamard transform layers vs dense layers on CIFAR-10"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+abstract: "Fixed Walsh-Hadamard transforms with learnable diagonal scalings give dense-layer-like mixing with O(n) parameters and O(n log n) additions. We replace the two 256-wide hidden layers of a small CIFAR-10 CNN by such layers and compare them with the dense head and with a parameter-matched rank-2 head, under equal tuning budget (12 random-search trials per arm) and 10 seeds, with pre-registered Welch tests, Holm correction and TOST. WHT heads with 32-39× fewer head parameters lose 0.86-0.94 pp of test accuracy (89.65% → 88.71-88.79%) — statistically reliable but just inside the pre-registered 1 pp margin, and not shown to be equivalent. A parameter-matched rank-2 head loses 10.6 pp, so structure rather than parameter count explains the result."
+keywords:
+  - "Walsh-Hadamard transform layer"
+  - "structured matrices"
+  - "parameter-matched low-rank baseline"
+  - "negative results"
+  - "reproducibility"

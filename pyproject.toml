@@ -1,0 +1,16 @@
+[project]
+name = "e002-wht-layers"
+version = "0.1.0"
+description = "ExperimentsAI E000002: Walsh-Hadamard transform layers vs dense layers on CIFAR-10"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

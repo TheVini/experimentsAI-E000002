@@ -1,0 +1,138 @@
+id: E000002
+title: Walsh-Hadamard transform layers vs dense layers on CIFAR-10
+slug: wht-layers
+status: concluded
+derived_from: null
+techniques:
+- Walsh-Hadamard transform layer
+- structured matrices
+- parameter-matched low-rank baseline
+references:
+- title: Pan, Badawi, Cetin. Fast Walsh-Hadamard Transform and Smooth-Thresholding Based Binary Layers (arXiv:2104.07085)
+  url: https://arxiv.org/abs/2104.07085
+  reason: 'closest prior work: WHT layers replacing 1x1 convolutions'
+- title: Block Walsh-Hadamard Transform Based Binary Layers in DNNs (arXiv:2201.02711)
+  url: https://arxiv.org/abs/2201.02711
+  reason: block and 2D WHT layers
+- title: Fixed WHT replacing the attention output projection (arXiv:2603.08343)
+  url: https://arxiv.org/abs/2603.08343
+  reason: same idea in transformers
+- title: 'Dao et al. Monarch: Expressive Structured Matrices (arXiv:2204.00595)'
+  url: https://arxiv.org/abs/2204.00595
+  reason: structured matrices
+- title: 'Compute Better Spent: Replacing Dense Layers with Structured Matrices (arXiv:2406.06248)'
+  url: https://arxiv.org/abs/2406.06248
+  reason: structured layers at matched compute
+- title: Dao et al. Learning Fast Algorithms for Linear Transforms Using Butterfly Factorizations (arXiv:1903.05895)
+  url: https://arxiv.org/abs/1903.05895
+  reason: butterfly factorizations
+- title: Alizadeh et al. 2016, fixed Hadamard/cosine transform stacks (details not verified)
+  url: ''
+  reason: background
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10 dataset
+pros:
+- 'WHT head: 39x fewer head parameters, 88.71% vs 89.65% test accuracy'
+- Far better than a parameter-matched rank-2 head (+9.7 pp)
+cons:
+- About -0.9 pp vs dense, inconclusive against the 1 pp margin
+- No measured speed-up (WHT applied as a fixed matmul)
+potential_benefits: 32-39x fewer head parameters (about 27% of all network parameters) for under 1 pp accuracy; multiplier-light
+  layers for edge inference
+fields:
+- efficient inference
+- edge devices
+conclusion: WHT head loses 0.9 pp vs dense with 39x fewer head parameters (inconclusive vs 1 pp margin) and beats rank-2 low-rank
+  by 9.7 pp
+concluded_on: '2026-12-19'
+hypothesis:
+  h1: Mean CIFAR-10 test accuracy of the WHT-head CNN differs from the dense-head CNN by >= 1.0 pp (two-sided).
+  h0: '|difference| >= 1.0 pp rejected only if TOST (alpha 0.05, margin 1.0 pp) shows equivalence.'
+  preregistered_on: 2026-12-19
+findings:
+- id: F-004
+  kind: 'null'
+  statement: 'WHT head (D2 H D1) vs dense head, CIFAR-10, 39x fewer head parameters: Δ = −0.94 pp (95% CI [−1.11, −0.76],
+    n = 10 seeds per arm, d = −5.07, Holm p = 3e−8, TOST ±1.0 pp p = 0.23): inconclusive against the margin.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-005
+  kind: 'null'
+  statement: 'ACDC-style WHT head (D3 H D2 H D1) vs dense head: Δ = −0.86 pp (95% CI [−1.07, −0.65], d = −3.83, Holm p = 9e−8,
+    TOST p = 0.087): inconclusive against the margin.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-006
+  kind: positive
+  statement: 'WHT head vs parameter-matched rank-2 low-rank head: +9.74 pp (95% CI [9.03, 10.44], d = 13.8, n = 10 per arm;
+    exploratory).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-19'
+    N: 1.0
+    E: 3.5
+    R: 2.5
+    trl: 3
+    A: 2
+    C: 3
+    justification:
+      N: WHT/ACDC/butterfly/Monarch layers and WHT replacements in CNNs and attention exist; known method, known dataset,
+        stricter protocol. 3 web queries, abstract-level.
+      E: 10 seeds, |d| >= 3.8, Holm p < 1e-7, but single dataset/architecture and inconclusive vs the pre-registered margin.
+      R: Code, uv.lock, logs, one-command script; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: '32-39x fewer head parameters (~27% of all parameters) for -0.9 pp: a trade-off, no measured speed-up.'
+      C: 'Active but not central: structured/Hadamard layers keep appearing, incl. a 2026 WHT-attention preprint.'
+    search_queries:
+    - Walsh-Hadamard transform layer replace dense fully connected layer neural network parameter efficiency
+    - Fast Walsh-Hadamard transform smooth-thresholding binary layers deep neural networks
+    - structured matrices butterfly Monarch Hadamard replace dense layers accuracy parameter-matched comparison
+  last_commit:
+    date: '2026-12-22'
+    N: 1.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2
+    C: 3
+    justification:
+      N: WHT/ACDC/butterfly/Monarch layers and WHT replacements in CNNs and attention exist; known method, known dataset,
+        stricter protocol. 3 web queries, abstract-level.
+      E: 10 seeds, |d| >= 3.8, Holm p < 1e-7, but single dataset/architecture and inconclusive vs the pre-registered margin.
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, logs, one-command script;
+        not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept.'
+      A: '32-39x fewer head parameters (~27% of all parameters) for -0.9 pp: a trade-off, no measured speed-up.'
+      C: 'Active but not central: structured/Hadamard layers keep appearing, incl. a 2026 WHT-attention preprint.'
+    search_queries:
+    - Walsh-Hadamard transform layer replace dense fully connected layer neural network parameter efficiency
+    - Fast Walsh-Hadamard transform smooth-thresholding binary layers deep neural networks
+    - structured matrices butterfly Monarch Hadamard replace dense layers accuracy parameter-matched comparison
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Walsh-Hadamard transform layer
+- structured matrices
+- parameter-matched low-rank baseline
+- negative results
+- reproducibility
+abstract: Fixed Walsh-Hadamard transforms with learnable diagonal scalings give dense-layer-like mixing with O(n) parameters
+  and O(n log n) additions. We replace the two 256-wide hidden layers of a small CIFAR-10 CNN by such layers and compare them
+  with the dense head and with a parameter-matched rank-2 head, under equal tuning budget (12 random-search trials per arm)
+  and 10 seeds, with pre-registered Welch tests, Holm correction and TOST. WHT heads with 32-39× fewer head parameters lose
+  0.86-0.94 pp of test accuracy (89.65% → 88.71-88.79%) — statistically reliable but just inside the pre-registered 1 pp margin,
+  and not shown to be equivalent. A parameter-matched rank-2 head loses 10.6 pp, so structure rather than parameter count
+  explains the result.

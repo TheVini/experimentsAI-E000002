@@ -1,0 +1,13 @@
+{
+ "arm": "lowrank",
+ "seed": 6,
+ "cfg": {
+  "lr": 0.008835368711623758,
+  "weight_decay": 0.00034940088887528206,
+  "head_init_mult": 0.2708969612897514
+ },
+ "acc": 79.47,
+ "train_seconds": 66.55996386499965,
+ "diverged": false,
+ "final_loss": 0.4268823266029358
+}
